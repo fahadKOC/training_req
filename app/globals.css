@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14243a;
+  --color-brand: #345c89;
+  --color-page: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-muted: #526075;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-navy);
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  /* Smaller text so every table column fits on an A4 page. */
+  html {
+    font-size: 11.5px;
+  }
+  .overflow-x-auto {
+    overflow: visible;
+  }
+  /* Print the total once, at the end, not on every page. */
+  tfoot {
+    display: table-row-group;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  body {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,38 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useApp } from "@/components/app-provider";
+import { LanguageToggle } from "./language-toggle";
+import { Logo } from "./logo";
+import { MobileMenu } from "./mobile-menu";
+import { pages } from "./nav-links";
+import { Sidebar } from "./sidebar";
+import { SourceNote } from "./source-note";
+
+export function AppShell({ logoSrc, children }: { logoSrc: string | null; children: React.ReactNode }) {
+  const { t, state } = useApp();
+  const path = usePathname();
+  const page = pages.find((p) => p.href === path);
+  return (
+    <div className="flex min-h-dvh">
+      <title>{page && page.key !== "overview" ? `${t.nav[page.key]} | ${t.appName}` : t.appName}</title>
+      <a href="#main" className="sr-only z-30 rounded bg-white p-3 focus:not-sr-only focus:fixed focus:start-2 focus:top-2">
+        {t.skip}
+      </a>
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 border-b border-line bg-white print:static">
+          <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6">
+            <div className="print:hidden"><MobileMenu /></div>
+            {state ? <SourceNote /> : <span className="flex-1" />}
+            <div className="print:hidden"><LanguageToggle /></div>
+            <Logo src={logoSrc} />
+          </div>
+        </header>
+        <main id="main" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 sm:p-6 print:p-0 print:pt-4">
+          {state ? children : <p role="status" className="py-24 text-center text-muted">{t.loading}</p>}
+        </main>
+      </div>
+    </div>
+  );
+}
