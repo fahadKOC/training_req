@@ -1,3 +1,4 @@
+import type { HijriDate } from "./hijri";
 import type { Lang } from "./types";
 
 // Arabic uses Arabic words with 0-9 digits, so figures match the Excel file.
@@ -21,6 +22,11 @@ export function createFormat(lang: Lang) {
     date: date({ day: "numeric", month: "short", year: "numeric" }),
     month: date({ month: "short", year: "numeric" }),
     monthShort: date({ month: "short" }),
+    /** Arabic month names are shown without vowel marks, like the other months. */
+    hijri: ({ day, month, year }: HijriDate) =>
+      lang === "ar"
+        ? `${day} ${month.ar.replace(/[\u064B-\u0652]/g, "")} ${year}\u00a0هـ`
+        : `${day} ${month.en} ${year}\u00a0AH`,
     year: (iso: string) => iso.slice(0, 4),
     amount: (n: number) => exact.format(n),
     money: (n: number) => kwd(exact.format(n)),

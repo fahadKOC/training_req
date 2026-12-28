@@ -3,13 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useApp } from "@/components/app-provider";
 import { LanguageToggle } from "./language-toggle";
-import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { pages } from "./nav-links";
 import { Sidebar } from "./sidebar";
 import { SourceNote } from "./source-note";
 
-export function AppShell({ logoSrc, children }: { logoSrc: string | null; children: React.ReactNode }) {
+export function AppShell({ children }: { children: React.ReactNode }) {
   const { t, state } = useApp();
   const path = usePathname();
   const page = pages.find((p) => p.href === path);
@@ -26,7 +25,6 @@ export function AppShell({ logoSrc, children }: { logoSrc: string | null; childr
             <div className="print:hidden"><MobileMenu /></div>
             {state ? <SourceNote /> : <span className="flex-1" />}
             <div className="print:hidden"><LanguageToggle /></div>
-            <Logo src={logoSrc} />
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 sm:p-6 print:p-0 print:pt-4">

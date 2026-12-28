@@ -36,7 +36,7 @@ export const nextExpiry = (contracts: Contract[], today: string) =>
     .sort((a, b) => a.expiry.localeCompare(b.expiry))[0];
 
 /** Colour belongs to the contract's place in the file, so filters never repaint it. */
-const SERIES = ["#345C89", "#2AA198", "#8A63C9", "#C2577A"];
+const SERIES = ["#E06500", "#2563B0", "#7CC96B", "#B07CE0"];
 export const OTHER_COLOR = "#94A3B8";
 export const MAX_SERIES = SERIES.length;
 export const seriesColor = (index: number) => SERIES[index] ?? OTHER_COLOR;

@@ -3,7 +3,6 @@ import type { Lang } from "./types";
 
 const en = {
   appName: "Contracts Overview",
-  company: "Kuwait Oil Company",
   system: "Internal reporting system",
   nav: { overview: "Overview", upload: "Upload Excel", reports: "Reports", data: "Data", settings: "Settings" },
   openMenu: "Open menu",
@@ -15,7 +14,7 @@ const en = {
   source: "Source",
   sampleData: "Sample data",
   asOf: (d: string) => `As of ${d}`,
-  overviewIntro: "Oracle license contracts: Application, Database and Advanced Security",
+  overviewIntro: "Oracle license contracts: No. 1, No. 2 and No. 3",
   filters: { label: "Filters", from: "From", to: "To", contract: "Contract", all: "All contracts", reset: "Reset filters" },
   cards: {
     total: "Total payments", average: "Monthly average", inForce: "Contracts in force", next: "Next expiry",
@@ -39,11 +38,12 @@ const en = {
     title: "Contract details", number: "Contract number", contract: "Contract title", unit: "Controlling unit",
     start: "Start date", expiry: "Expiry date", status: "Status", payments: "Payments (KWD)", total: "Total", share: "Share",
   },
+  hijri: { loading: "Loading Hijri date…", failed: "Hijri date not available" },
   status: { upcoming: "Not started", active: "In force", expiring: "Expiring soon", expired: "Expired" },
   upload: {
     intro: "Choose the contracts file. Each row is one contract, with one payment column per month.",
     drop: "Drop your Excel file here", or: "or", choose: "Choose file", limits: ".xlsx only, up to 5 MB",
-    privacy: "The file is read in this browser. It is not sent anywhere.",
+    privacy: "The file is read in this browser. Only the start and expiry dates are sent out, to look up Hijri dates.",
     reading: "Reading the file…",
     failed: (f: string) => `${f} was not loaded`, fix: "Fix these points in Excel, then choose the file again.",
     more: (n: string) => `And ${n} more`, row: (n: string) => `Row ${n}`,
@@ -96,7 +96,6 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   appName: "نظرة عامة على العقود",
-  company: "شركة نفط الكويت",
   system: "نظام تقارير داخلي",
   nav: { overview: "نظرة عامة", upload: "تحميل ملف إكسل", reports: "التقارير", data: "البيانات", settings: "الإعدادات" },
   openMenu: "فتح القائمة",
@@ -108,7 +107,7 @@ const ar: Dictionary = {
   source: "المصدر",
   sampleData: "بيانات تجريبية",
   asOf: (d) => `كما في ${d}`,
-  overviewIntro: "عقود تراخيص أوراكل: التطبيقات وقواعد البيانات والأمان المتقدم",
+  overviewIntro: "عقود تراخيص أوراكل: رقم 1 ورقم 2 ورقم 3",
   filters: { label: "عوامل التصفية", from: "من", to: "إلى", contract: "العقد", all: "جميع العقود", reset: "إعادة ضبط التصفية" },
   cards: {
     total: "إجمالي المدفوعات", average: "المتوسط الشهري", inForce: "العقود السارية", next: "أقرب انتهاء",
@@ -132,11 +131,12 @@ const ar: Dictionary = {
     title: "تفاصيل العقود", number: "رقم العقد", contract: "عنوان العقد", unit: "الوحدة المسؤولة",
     start: "تاريخ البدء", expiry: "تاريخ الانتهاء", status: "الحالة", payments: "المدفوعات (د.ك)", total: "الإجمالي", share: "النسبة",
   },
+  hijri: { loading: "جارٍ تحميل التاريخ الهجري…", failed: "التاريخ الهجري غير متاح" },
   status: { upcoming: "لم يبدأ", active: "سارٍ", expiring: "ينتهي قريبًا", expired: "منتهٍ" },
   upload: {
     intro: "اختر ملف العقود. كل صف يمثل عقدًا واحدًا، مع عمود مدفوعات لكل شهر.",
     drop: "أفلت ملف إكسل هنا", or: "أو", choose: "اختيار ملف", limits: "ملفات ‎.xlsx فقط، بحد أقصى 5 ميغابايت",
-    privacy: "يُقرأ الملف داخل هذا المتصفح ولا يُرسل إلى أي مكان.",
+    privacy: "يُقرأ الملف داخل هذا المتصفح. تُرسل تواريخ البدء والانتهاء فقط لمعرفة التاريخ الهجري.",
     reading: "جارٍ قراءة الملف…",
     failed: (f) => `لم يتم تحميل ${f}`, fix: "صحّح النقاط التالية في إكسل، ثم اختر الملف مرة أخرى.",
     more: (n) => `و${n} أخرى`, row: (n) => `الصف ${n}`,

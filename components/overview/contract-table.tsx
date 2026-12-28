@@ -3,6 +3,7 @@
 import { useApp, useReport } from "@/components/app-provider";
 import { Card } from "@/components/ui/card";
 import { ContractNumber } from "@/components/ui/contract-number";
+import { DateWithHijri } from "@/components/ui/date-with-hijri";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { getStatus, sumAll, sumPayments } from "@/lib/contracts";
 
@@ -17,8 +18,9 @@ export function ContractTable() {
   const total = f.amount(sumAll(contracts, months));
   return (
     <Card title={t.table.title}>
-      {/* Phones: one block per contract */}
-      <ul className="divide-y divide-line md:hidden print:hidden">
+      {/* Where the table does not fit: one block per contract */}
+      <div className="@container">
+      <ul className="divide-y divide-line @3xl:hidden print:hidden">
         {rows.map(({ c, status, paid }) => (
           <li key={c.number} className="py-4 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -28,15 +30,15 @@ export function ContractTable() {
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm [&_dd]:text-end [&_dt]:text-muted">
               <dt>{t.table.number}</dt><dd><ContractNumber value={c.number} /></dd>
               <dt>{t.table.unit}</dt><dd><bdi>{unitOf(c)}</bdi></dd>
-              <dt>{t.table.start}</dt><dd>{f.date(c.start)}</dd>
-              <dt>{t.table.expiry}</dt><dd>{f.date(c.expiry)}</dd>
+              <dt>{t.table.start}</dt><dd><DateWithHijri iso={c.start} /></dd>
+              <dt>{t.table.expiry}</dt><dd><DateWithHijri iso={c.expiry} /></dd>
               <dt>{t.table.payments}</dt><dd className="font-medium">{paid}</dd>
             </dl>
           </li>
         ))}
       </ul>
       {/* Wider screens and print: a table */}
-      <div className="hidden overflow-x-auto md:block print:block" tabIndex={0} role="region" aria-label={t.table.title}>
+      <div className="hidden overflow-x-auto @3xl:block print:block" tabIndex={0} role="region" aria-label={t.table.title}>
         <table className="w-full text-sm">
           <thead className="border-b border-line bg-page text-muted">
             <tr>
@@ -53,10 +55,10 @@ export function ContractTable() {
             {rows.map(({ c, status, paid }) => (
               <tr key={c.number}>
                 <td className={td}><ContractNumber value={c.number} /></td>
-                <th scope="row" className={`${td} text-start font-medium`}><bdi>{titleOf(c)}</bdi></th>
+                <th scope="row" className={`${td} min-w-32 text-start font-medium`}><bdi>{titleOf(c)}</bdi></th>
                 <td className={td}><bdi>{unitOf(c)}</bdi></td>
-                <td className={`${td} whitespace-nowrap`}>{f.date(c.start)}</td>
-                <td className={`${td} whitespace-nowrap`}>{f.date(c.expiry)}</td>
+                <td className={td}><DateWithHijri iso={c.start} /></td>
+                <td className={td}><DateWithHijri iso={c.expiry} /></td>
                 <td className={td}><StatusBadge status={status} /></td>
                 <td className={`${td} text-end tabular-nums`}>{paid}</td>
               </tr>
@@ -69,6 +71,7 @@ export function ContractTable() {
             </tr>
           </tfoot>
         </table>
+      </div>
       </div>
     </Card>
   );

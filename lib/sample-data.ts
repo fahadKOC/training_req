@@ -12,8 +12,8 @@ const payments = (values: number[]) =>
 const contracts: Contract[] = [
   {
     number: "SAMPLE-1001",
-    title: "Oracle Application Licenses",
-    titleAr: "تراخيص تطبيقات أوراكل",
+    title: "Contract No. 1",
+    titleAr: "العقد رقم 1",
     unit: "Business Systems Unit",
     unitAr: "وحدة أنظمة الأعمال",
     start: "2025-07-01",
@@ -25,8 +25,8 @@ const contracts: Contract[] = [
   },
   {
     number: "SAMPLE-1002",
-    title: "Oracle Database Licenses",
-    titleAr: "تراخيص قواعد بيانات أوراكل",
+    title: "Contract No. 2",
+    titleAr: "العقد رقم 2",
     unit: "Data Platforms Unit",
     unitAr: "وحدة منصات البيانات",
     start: "2025-03-01",
@@ -38,8 +38,8 @@ const contracts: Contract[] = [
   },
   {
     number: "SAMPLE-1003",
-    title: "Oracle Advanced Security Licenses",
-    titleAr: "تراخيص الأمان المتقدم من أوراكل",
+    title: "Contract No. 3",
+    titleAr: "العقد رقم 3",
     unit: "Information Security Unit",
     unitAr: "وحدة أمن المعلومات",
     start: "2025-10-01",
