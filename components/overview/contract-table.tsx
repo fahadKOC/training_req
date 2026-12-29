@@ -4,6 +4,7 @@ import { useApp, useReport } from "@/components/app-provider";
 import { Card } from "@/components/ui/card";
 import { ContractNumber } from "@/components/ui/contract-number";
 import { DateWithHijri } from "@/components/ui/date-with-hijri";
+import { NoteText } from "@/components/ui/note-text";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { getStatus, sumAll, sumPayments } from "@/lib/contracts";
 
@@ -33,6 +34,7 @@ export function ContractTable() {
               <dt>{t.table.start}</dt><dd><DateWithHijri iso={c.start} /></dd>
               <dt>{t.table.expiry}</dt><dd><DateWithHijri iso={c.expiry} /></dd>
               <dt>{t.table.payments}</dt><dd className="font-medium">{paid}</dd>
+              <dt>{t.notes.title}</dt><dd><NoteText value={c.notes} /></dd>
             </dl>
           </li>
         ))}
@@ -48,6 +50,7 @@ export function ContractTable() {
               <th scope="col" className={th}>{t.table.start}</th>
               <th scope="col" className={th}>{t.table.expiry}</th>
               <th scope="col" className={th}>{t.table.status}</th>
+              <th scope="col" className={th}>{t.notes.title}</th>
               <th scope="col" className={`${th} text-end!`}>{t.table.payments}</th>
             </tr>
           </thead>
@@ -60,13 +63,14 @@ export function ContractTable() {
                 <td className={td}><DateWithHijri iso={c.start} /></td>
                 <td className={td}><DateWithHijri iso={c.expiry} /></td>
                 <td className={td}><StatusBadge status={status} /></td>
+                <td className={`${td} min-w-32`}><NoteText value={c.notes} /></td>
                 <td className={`${td} text-end tabular-nums`}>{paid}</td>
               </tr>
             ))}
           </tbody>
           <tfoot className="border-t border-slate-300 font-semibold">
             <tr>
-              <th scope="row" colSpan={6} className={`${td} text-start`}>{t.table.total}</th>
+              <th scope="row" colSpan={7} className={`${td} text-start`}>{t.table.total}</th>
               <td className={`${td} text-end tabular-nums`}>{total}</td>
             </tr>
           </tfoot>
