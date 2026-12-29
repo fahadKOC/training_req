@@ -6,7 +6,7 @@ import { sumPayments } from "@/lib/contracts";
 
 export function ContractBars() {
   const { t, f } = useApp();
-  const { contracts, months, colorOf, titleOf } = useReport();
+  const { contracts, months, colorOf } = useReport();
   const rows = contracts
     .map((c) => ({ c, value: sumPayments(c, months) }))
     .sort((a, b) => b.value - a.value);
@@ -18,7 +18,7 @@ export function ContractBars() {
         {rows.map(({ c, value }) => (
           <li key={c.number}>
             <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-              <bdi>{titleOf(c)}</bdi>
+              <bdi>{c.title}</bdi>
               <span className="font-semibold tabular-nums">{f.amount(value)}</span>
             </div>
             <div className="h-5 rounded-e bg-page">

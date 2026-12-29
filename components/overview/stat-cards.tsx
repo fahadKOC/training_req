@@ -6,7 +6,7 @@ import { StatCard } from "./stat-card";
 
 export function StatCards() {
   const { t, f } = useApp();
-  const { contracts, months, today, titleOf } = useReport();
+  const { contracts, months, today } = useReport();
   const total = sumAll(contracts, months);
   const next = nextExpiry(contracts, today);
   const inForce = contracts.filter((c) => isInForce(c, today)).length;
@@ -19,7 +19,7 @@ export function StatCards() {
       <StatCard label={t.cards.inForce} value={t.cards.ofTotal(f.count(inForce), f.count(contracts.length))}
         note={t.asOf(f.date(today))} />
       <StatCard label={t.cards.next} value={next ? f.date(next.expiry) : "–"}
-        note={next ? titleOf(next) : t.cards.none} />
+        note={next ? next.title : t.cards.none} />
     </div>
   );
 }

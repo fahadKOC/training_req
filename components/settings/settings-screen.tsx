@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/ui/page-header";
 import { todayIso } from "@/lib/contracts";
 import { setState } from "@/lib/store";
 import type { Lang, Settings } from "@/lib/types";
-import { ResetData } from "./reset-data";
 import { SettingRow } from "./setting-row";
 
 export function SettingsScreen() {
@@ -38,8 +37,8 @@ export function SettingsScreen() {
             </label>
           )}
         </SettingRow>
-        <SettingRow title={s.data} hint={s.dataHint(`\u2068${dataset.fileName ?? t.sampleData}\u2069`)}>
-          <ResetData />
+        <SettingRow title={s.data} hint={s.dataHint}>
+          <p className="text-sm">{dataset.fileName === null ? t.sampleData : s.lastFile(`\u2068${dataset.fileName}\u2069`)}</p>
         </SettingRow>
       </div>
     </>

@@ -2,14 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import { useApp } from "@/components/app-provider";
+import { DataProblem } from "./data-problem";
 import { LanguageToggle } from "./language-toggle";
 import { MobileMenu } from "./mobile-menu";
 import { pages } from "./nav-links";
 import { Sidebar } from "./sidebar";
+import { SampleNote } from "./sample-note";
 import { SourceNote } from "./source-note";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { t, state } = useApp();
+  const { t, data, state } = useApp();
   const path = usePathname();
   const page = pages.find((p) => p.href === path);
   return (
@@ -23,12 +25,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 border-b border-line bg-white print:static">
           <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6">
             <div className="print:hidden"><MobileMenu /></div>
-            {state ? <SourceNote /> : <span className="flex-1" />}
+            {state && data.dataset ? <SourceNote /> : <span className="flex-1" />}
             <div className="print:hidden"><LanguageToggle /></div>
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 sm:p-6 print:p-0 print:pt-4">
-          {state ? children : <p role="status" className="py-24 text-center text-muted">{t.loading}</p>}
+          {!data.dataset ? <DataProblem />
+            : !state ? <p role="status" className="py-24 text-center text-muted">{t.loading}</p>
+            : <>{data.status !== "ready" && <SampleNote status={data.status} />}{children}</>}
         </main>
       </div>
     </div>

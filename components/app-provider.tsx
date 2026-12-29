@@ -5,7 +5,7 @@ import { seriesColor, todayIso } from "@/lib/contracts";
 import { createFormat, type Format } from "@/lib/format";
 import { dictionaries, type Dictionary } from "@/lib/i18n";
 import { getServerState, getState, subscribe, type AppState } from "@/lib/store";
-import type { Contract, Lang } from "@/lib/types";
+import type { Contract, DataResult, Lang } from "@/lib/types";
 
 export interface Filters {
   from: string | null;
@@ -19,7 +19,8 @@ interface AppContextValue {
   setLang: (lang: Lang) => void;
   t: Dictionary;
   f: Format;
-  /** null until the browser has read its saved data. */
+  data: DataResult;
+  /** null until the browser has read its saved settings. */
   state: AppState | null;
   filters: Filters;
   setFilters: (filters: Filters) => void;
@@ -27,7 +28,9 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export function AppProvider({ initialLang, children }: { initialLang: Lang; children: React.ReactNode }) {
+export function AppProvider({ initialLang, data, children }: {
+  initialLang: Lang; data: DataResult; children: React.ReactNode;
+}) {
   const [lang, setLangState] = useState(initialLang);
   const [filters, setFilters] = useState(noFilters);
   const state = useSyncExternalStore(subscribe, getState, getServerState);
@@ -43,11 +46,12 @@ export function AppProvider({ initialLang, children }: { initialLang: Lang; chil
       },
       t: dictionaries[lang],
       f: createFormat(lang),
+      data,
       state,
       filters,
       setFilters,
     }),
-    [lang, state, filters],
+    [lang, data, state, filters],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
@@ -60,9 +64,10 @@ export function useApp() {
 
 /** The loaded data with the current filters applied. Only for use inside a screen. */
 export function useReport() {
-  const { lang, state, filters, setFilters } = useApp();
-  if (!state) throw new Error("useReport must be used after the data has loaded");
-  const { dataset, settings } = state;
+  const { data, state, filters, setFilters } = useApp();
+  if (!state || !data.dataset) throw new Error("useReport must be used after the data has loaded");
+  const { dataset } = data;
+  const { settings } = state;
   const all = dataset.contracts;
   const valid = (m: string | null, fallback: string) => (m && dataset.months.includes(m) ? m : fallback);
   const from = valid(filters.from, dataset.months[0]);
@@ -84,7 +89,5 @@ export function useReport() {
     resetFilters: () => setFilters(noFilters),
     isFiltered: Boolean(selected) || from !== dataset.months[0] || to !== dataset.months.at(-1),
     colorOf: (c: Contract) => seriesColor(all.indexOf(c)),
-    titleOf: (c: Contract) => (lang === "ar" && c.titleAr) || c.title,
-    unitOf: (c: Contract) => (lang === "ar" && c.unitAr) || c.unit,
   };
 }

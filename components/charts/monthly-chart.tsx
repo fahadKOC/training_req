@@ -26,14 +26,14 @@ function axisTicks(max: number) {
 
 export function MonthlyChart({ className }: { className?: string }) {
   const { lang, t, f } = useApp();
-  const { all, contracts, months, colorOf, titleOf } = useReport();
+  const { all, contracts, months, colorOf } = useReport();
   const [active, setActive] = useState<number | null>(null);
   const [asTable, setAsTable] = useState(false);
 
   const own = contracts.filter((c) => all.indexOf(c) < MAX_SERIES);
   const rest = contracts.filter((c) => all.indexOf(c) >= MAX_SERIES);
   const series: Series[] = own.map((c) => ({
-    key: c.number, name: titleOf(c), color: colorOf(c), values: months.map((m) => c.payments[m] ?? 0),
+    key: c.number, name: c.title, color: colorOf(c), values: months.map((m) => c.payments[m] ?? 0),
   }));
   if (rest.length) {
     series.push({ key: "other", name: t.charts.other, color: OTHER_COLOR, values: months.map((m) => sumMonth(rest, m)) });

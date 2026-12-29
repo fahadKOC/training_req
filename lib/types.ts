@@ -2,21 +2,26 @@
 export interface Contract {
   number: string;
   title: string;
-  titleAr?: string;
   unit: string;
-  unitAr?: string;
   start: string;
   expiry: string;
-  /** Payment in KWD, keyed by month. */
+  /** Typed in the app, never read from Excel. */
+  notes?: string;
+  /** Payment in KWD, keyed by month. A month with no saved amount is left out. */
   payments: Record<string, number>;
 }
 
 export interface Dataset {
-  /** null means the built-in sample data. */
+  /** The last uploaded file. null means the built-in sample data. */
   fileName: string | null;
   months: string[];
   contracts: Contract[];
 }
+
+/** What came back from the database. */
+export type DataResult =
+  | { status: "ready" | "readOnly" | "empty" | "notConnected"; dataset: Dataset }
+  | { status: "failed"; dataset?: undefined };
 
 export interface Settings {
   alertDays: number;

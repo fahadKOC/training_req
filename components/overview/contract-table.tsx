@@ -9,7 +9,7 @@ import { getStatus, sumAll, sumPayments } from "@/lib/contracts";
 
 export function ContractTable() {
   const { t, f } = useApp();
-  const { contracts, months, today, settings, titleOf, unitOf } = useReport();
+  const { contracts, months, today, settings } = useReport();
   const th = "px-3 py-2 text-start font-medium";
   const td = "px-3 py-3";
   const rows = contracts.map((c) => ({
@@ -24,12 +24,12 @@ export function ContractTable() {
         {rows.map(({ c, status, paid }) => (
           <li key={c.number} className="py-4 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="font-medium"><bdi>{titleOf(c)}</bdi></p>
+              <p className="font-medium"><bdi>{c.title}</bdi></p>
               <StatusBadge status={status} />
             </div>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm [&_dd]:text-end [&_dt]:text-muted">
               <dt>{t.table.number}</dt><dd><ContractNumber value={c.number} /></dd>
-              <dt>{t.table.unit}</dt><dd><bdi>{unitOf(c)}</bdi></dd>
+              <dt>{t.table.unit}</dt><dd><bdi>{c.unit}</bdi></dd>
               <dt>{t.table.start}</dt><dd><DateWithHijri iso={c.start} /></dd>
               <dt>{t.table.expiry}</dt><dd><DateWithHijri iso={c.expiry} /></dd>
               <dt>{t.table.payments}</dt><dd className="font-medium">{paid}</dd>
@@ -55,8 +55,8 @@ export function ContractTable() {
             {rows.map(({ c, status, paid }) => (
               <tr key={c.number}>
                 <td className={td}><ContractNumber value={c.number} /></td>
-                <th scope="row" className={`${td} min-w-32 text-start font-medium`}><bdi>{titleOf(c)}</bdi></th>
-                <td className={td}><bdi>{unitOf(c)}</bdi></td>
+                <th scope="row" className={`${td} min-w-32 text-start font-medium`}><bdi>{c.title}</bdi></th>
+                <td className={td}><bdi>{c.unit}</bdi></td>
                 <td className={td}><DateWithHijri iso={c.start} /></td>
                 <td className={td}><DateWithHijri iso={c.expiry} /></td>
                 <td className={td}><StatusBadge status={status} /></td>

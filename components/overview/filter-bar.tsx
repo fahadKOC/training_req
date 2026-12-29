@@ -19,7 +19,7 @@ export function FilterBar() {
         onChange={(to) => r.setFilters({ to, from: to < r.from ? to : r.from })} />
       <SelectField label={t.filters.contract} className="col-span-2 md:col-span-1"
         value={r.selected?.number ?? ALL}
-        options={[{ value: ALL, label: t.filters.all }, ...r.all.map((c) => ({ value: c.number, label: r.titleOf(c) }))]}
+        options={[{ value: ALL, label: t.filters.all }, ...r.all.map((c) => ({ value: c.number, label: c.title }))]}
         onChange={(number) => r.setFilters({ contract: number || null })} />
       <Button className="col-span-2 md:col-span-1" disabled={!r.isFiltered} onClick={r.resetFilters}>
         {t.filters.reset}

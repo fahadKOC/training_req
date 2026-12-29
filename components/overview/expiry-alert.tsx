@@ -8,7 +8,7 @@ import { daysBetween, getStatus } from "@/lib/contracts";
 /** Always checks every contract, so a filter can never hide a warning. */
 export function ExpiryAlert() {
   const { t, f } = useApp();
-  const { all, today, settings, titleOf } = useReport();
+  const { all, today, settings } = useReport();
   const expiring = all
     .filter((c) => getStatus(c, today, settings.alertDays) === "expiring")
     .sort((a, b) => a.expiry.localeCompare(b.expiry));
@@ -23,7 +23,7 @@ export function ExpiryAlert() {
             const days = daysBetween(today, c.expiry);
             return (
               <li key={c.number}>
-                <bdi className="font-medium">{titleOf(c)}</bdi> (<ContractNumber value={c.number} />){" "}
+                <bdi className="font-medium">{c.title}</bdi> (<ContractNumber value={c.number} />){" "}
                 {days === 0 ? t.alert.today(f.date(c.expiry)) : t.alert.item(f.days(days), f.date(c.expiry))}
               </li>
             );

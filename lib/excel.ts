@@ -17,15 +17,13 @@ export type ParseResult =
   | { ok: true; dataset: Dataset; ignored: string[] }
   | { ok: false; issues: Issue[] };
 
-type Field = "number" | "title" | "titleAr" | "unit" | "unitAr" | "start" | "expiry";
+type Field = "number" | "title" | "unit" | "start" | "expiry";
 export const REQUIRED: Field[] = ["number", "title", "unit", "start", "expiry"];
 
 const HEADERS: Record<Field, string[]> = {
   number: ["contract number", "contract no", "contract no.", "contract #", "رقم العقد"],
   title: ["contract title", "title", "عنوان العقد"],
-  titleAr: ["contract title (arabic)", "title (arabic)", "عنوان العقد (عربي)"],
   unit: ["controlling unit", "unit", "الوحدة المسؤولة"],
-  unitAr: ["controlling unit (arabic)", "unit (arabic)", "الوحدة المسؤولة (عربي)"],
   start: ["start date", "start", "تاريخ البدء"],
   expiry: ["expiry date", "expiry", "end date", "تاريخ الانتهاء"],
 };
@@ -87,9 +85,8 @@ function toMonth(v: string | number | Date | null) {
   return m ? key(+m[2], +m[1]) : null;
 }
 
-/** An empty cell is no payment. Returns null when the cell is not a valid amount. */
+/** Returns null when the cell is not a valid amount. */
 function toAmount(v: string | number | Date | null) {
-  if (v === null || v === "-") return 0;
   const n = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(/,|^KWD\s*/gi, "")) : NaN;
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -166,16 +163,17 @@ export async function parseExcel(file: File): Promise<ParseResult> {
     }
     const payments: Record<string, number> = {};
     for (const { month, col, label } of monthColumns) {
-      const amount = toAmount(cell(r, col));
+      const value = cell(r, col);
+      // A blank cell or a dash is left out, so the amount already saved is kept.
+      if (value === null || value === "-") continue;
+      const amount = toAmount(value);
       if (amount === null) issues.push({ code: "badAmount", row: r, field: label });
       else payments[month] = amount;
     }
     contracts.push({
       number,
       title: text("title"),
-      titleAr: text("titleAr") || undefined,
       unit: text("unit"),
-      unitAr: text("unitAr") || undefined,
       start: start ?? "",
       expiry: expiry ?? "",
       payments,
@@ -196,9 +194,7 @@ export async function downloadExcel(contracts: Contract[], months: string[], fil
   sheet.columns = [
     { header: "Contract Number", width: 20 },
     { header: "Contract Title", width: 36 },
-    { header: "Contract Title (Arabic)", width: 36 },
     { header: "Controlling Unit", width: 28 },
-    { header: "Controlling Unit (Arabic)", width: 28 },
     { header: "Start Date", width: 14, style: { numFmt: "dd/mm/yyyy" } },
     { header: "Expiry Date", width: 14, style: { numFmt: "dd/mm/yyyy" } },
     ...months.map((m) => ({
@@ -209,7 +205,7 @@ export async function downloadExcel(contracts: Contract[], months: string[], fil
   ];
   for (const c of contracts) {
     sheet.addRow([
-      c.number, c.title, c.titleAr ?? null, c.unit, c.unitAr ?? null, utc(c.start), utc(c.expiry),
+      c.number, c.title, c.unit, utc(c.start), utc(c.expiry),
       ...months.map((m) => c.payments[m] ?? 0),
     ]);
   }

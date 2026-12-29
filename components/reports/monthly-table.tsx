@@ -5,7 +5,7 @@ import { sumAll, sumMonth, sumPayments } from "@/lib/contracts";
 
 export function MonthlyTable() {
   const { t, f } = useApp();
-  const { contracts, months, titleOf } = useReport();
+  const { contracts, months } = useReport();
   const num = "px-3 py-2 text-end tabular-nums";
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t.charts.monthly}>
@@ -14,7 +14,7 @@ export function MonthlyTable() {
           <tr>
             <th scope="col" className="px-3 py-2 text-start font-medium">{t.charts.month}</th>
             {contracts.map((c) => (
-              <th key={c.number} scope="col" className="min-w-28 px-3 py-2 text-end font-medium"><bdi>{titleOf(c)}</bdi></th>
+              <th key={c.number} scope="col" className="min-w-28 px-3 py-2 text-end font-medium"><bdi>{c.title}</bdi></th>
             ))}
             <th scope="col" className="px-3 py-2 text-end font-medium">{t.charts.total}</th>
           </tr>

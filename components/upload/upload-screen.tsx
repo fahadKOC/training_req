@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useApp, useReport } from "@/components/app-provider";
 import { PageHeader } from "@/components/ui/page-header";
+import { saveUpload } from "@/lib/actions";
 import { parseExcel, type ParseResult } from "@/lib/excel";
-import { setState } from "@/lib/store";
 import { DropZone } from "./drop-zone";
 import { FileLayout } from "./file-layout";
 import { FilePreview } from "./file-preview";
@@ -34,20 +34,23 @@ export function UploadScreen() {
   };
 
   const parsed = result?.parsed;
-  const use = () => {
-    if (!parsed?.ok) return;
+  const use = async () => {
+    if (!parsed?.ok || !result) return;
+    setBusy(true);
+    setNotSaved(false);
+    const ok = await saveUpload(result.fileName, parsed.dataset.contracts).catch(() => false);
+    setBusy(false);
+    if (!ok) return setNotSaved(true);
     resetFilters();
-    if (setState({ dataset: parsed.dataset })) return router.push("/");
-    setResult(null);
-    setNotSaved(true);
+    router.push("/");
   };
 
   return (
     <>
       <PageHeader title={t.nav.upload} intro={t.upload.intro} />
-      {notSaved && <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">{t.upload.notSaved}</p>}
+      {notSaved && <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">{t.db.notSaved}</p>}
       {parsed?.ok ? (
-        <FilePreview dataset={parsed.dataset} ignored={parsed.ignored} onUse={use} onCancel={() => setResult(null)} />
+        <FilePreview dataset={parsed.dataset} ignored={parsed.ignored} busy={busy} onUse={use} onCancel={() => { setResult(null); setNotSaved(false); }} />
       ) : (
         <>
           {parsed && result && <IssueList fileName={result.fileName} issues={parsed.issues} />}

@@ -7,7 +7,7 @@ import type { Contract } from "@/lib/types";
 
 export function DataTable({ rows }: { rows: Contract[] }) {
   const { t, f } = useApp();
-  const { dataset, titleOf, unitOf } = useReport();
+  const { dataset } = useReport();
   const th = "px-3 py-2 text-start font-medium whitespace-nowrap";
   const td = "px-3 py-3 whitespace-nowrap";
   return (
@@ -28,8 +28,8 @@ export function DataTable({ rows }: { rows: Contract[] }) {
           {rows.map((c) => (
             <tr key={c.number}>
               <th scope="row" className={`${td} sticky start-0 bg-white text-start font-medium`}><ContractNumber value={c.number} /></th>
-              <td className={td}><bdi>{titleOf(c)}</bdi></td>
-              <td className={td}><bdi>{unitOf(c)}</bdi></td>
+              <td className={td}><bdi>{c.title}</bdi></td>
+              <td className={td}><bdi>{c.unit}</bdi></td>
               <td className={td}>{f.date(c.start)}</td>
               <td className={td}>{f.date(c.expiry)}</td>
               {dataset.months.map((m) => <td key={m} className={`${td} text-end tabular-nums`}>{f.amount(c.payments[m] ?? 0)}</td>)}
