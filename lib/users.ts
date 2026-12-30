@@ -31,5 +31,6 @@ export async function loadUsers(): Promise<AppUser[] | null> {
     }
     if (data.length < PAGE) break;
   }
-  return users.sort((a, b) => a.email.localeCompare(b.email));
+  // People waiting for a role come first.
+  return users.sort((a, b) => Number(Boolean(a.role)) - Number(Boolean(b.role)) || a.email.localeCompare(b.email));
 }

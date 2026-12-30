@@ -11,7 +11,7 @@ npm run dev
 
 Before the first run, copy `.env.example` to `.env.local` and add the Supabase address, publishable key and secret key. The secret key is only used on the server. Never share it.
 
-The app only opens on the computer it runs on.
+`npm run dev` only opens on your computer. The `main` branch is also published on the internet by Vercel, which needs the same three values in its environment variables.
 
 Then open http://localhost:3000.
 
@@ -21,8 +21,8 @@ Every screen needs sign in with an email and password. Without the publishable k
 
 - Supabase Auth keeps the email and the scrambled password. The `profiles` table keeps the name and role, and each user can read only their own row.
 - Public sign up is off in Supabase. The app's server creates the accounts, so people can only join through the sign up page. Emails are not confirmed.
-- Only accounts whose role is `admin` or `user` can enter. An account made directly in Supabase has no role until an admin gives it one.
-- Everyone signs up as a `user`, who can view and export. An `admin` can also upload files and change roles on the Users page. To make the first admin, set `role` to `admin` in the `profiles` table in Supabase.
+- Only accounts whose role is `admin` or `user` can enter. New accounts have no role: they wait until an admin gives them one on the Users page.
+- A `user` can view and export. An `admin` can also upload files and change roles on the Users page. To make the first admin, set `role` to `admin` in the `profiles` table in Supabase.
 - Contract notes are not shown in the app. The old ones are still in the `contracts` table.
 - Deleting an account removes the user and their profile. Contracts stay.
 - There is no "forgot password" page.

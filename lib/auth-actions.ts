@@ -56,16 +56,15 @@ export async function signUp(_: AuthFormState, form: FormData): Promise<AuthForm
 
   // Public sign up is off in Supabase, so accounts can only be made here, with the secret key.
   const db = getDb();
-  const client = await getSessionClient();
-  if (!db || !client) return fail("notConnected");
+  if (!db) return fail("notConnected");
   const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true });
   if (error) {
     const code = errorCode(error.code);
     if (code === "failed") console.error("Creating the account failed:", error);
     return fail(code);
   }
-  // Everyone starts as a normal user. Only an admin can change that, on the users page.
-  const saved = await db.from("profiles").insert({ id: data.user.id, name, role: "user" });
+  // Everyone starts without a role and cannot enter until an admin gives one on the users page.
+  const saved = await db.from("profiles").insert({ id: data.user.id, name, role: null });
   if (saved.error) {
     console.error("Saving the profile failed:", saved.error);
     // Do not leave an account without a profile.
@@ -73,9 +72,7 @@ export async function signUp(_: AuthFormState, form: FormData): Promise<AuthForm
     if (undo.error) console.error("Removing the unfinished account failed:", undo.error);
     return fail("failed");
   }
-  const session = await client.auth.signInWithPassword({ email, password });
-  revalidatePath("/", "layout");
-  redirect(session.error ? "/sign-in" : "/");
+  return { done: true };
 }
 
 /** Signs out of this browser only. */

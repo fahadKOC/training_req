@@ -5,11 +5,13 @@ import { useLang } from "@/components/lang-provider";
 import { TextField } from "@/components/ui/field";
 import { signUp } from "@/lib/auth-actions";
 import { AuthForm } from "./auth-form";
+import { SignUpDone } from "./sign-up-done";
 
 export function SignUpScreen() {
   const { t } = useLang();
   const a = t.auth;
-  const [{ error, values }, action, busy] = useActionState(signUp, {});
+  const [{ error, values, done }, action, busy] = useActionState(signUp, {});
+  if (done) return <SignUpDone />;
   return (
     <AuthForm title={a.signUp} intro={a.signUpIntro} submit={a.signUp} busy={busy} error={error} action={action}
       other={{ text: a.haveAccount, link: a.signIn, href: "/sign-in" }}>

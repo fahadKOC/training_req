@@ -56,5 +56,7 @@ export type AuthErrorCode =
 /** What a sign in or sign up form gets back. The password is never sent back. */
 export interface AuthFormState {
   error?: AuthErrorCode;
+  /** The account was made and now waits for an admin. */
+  done?: boolean;
   values?: { name?: string; email?: string };
 }
