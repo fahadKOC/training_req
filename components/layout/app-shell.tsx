@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useApp } from "@/components/app-provider";
+import { LogOutButton } from "@/components/profile/log-out-button";
 import { DataProblem } from "./data-problem";
 import { LanguageToggle } from "./language-toggle";
 import { MobileMenu } from "./mobile-menu";
@@ -26,7 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6">
             <div className="print:hidden"><MobileMenu /></div>
             {state && data.dataset ? <SourceNote /> : <span className="flex-1" />}
-            <div className="print:hidden"><LanguageToggle /></div>
+            <div className="flex shrink-0 gap-2 print:hidden"><LanguageToggle /><LogOutButton compact /></div>
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 sm:p-6 print:p-0 print:pt-4">
