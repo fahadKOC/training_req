@@ -40,6 +40,8 @@ export interface Profile {
   email: string;
   /** Only "admin" and "user" may enter the app. null means no access, also when blocked. */
   role: Role | null;
+  /** The address of the photo, or null when there is none. */
+  photo: string | null;
 }
 
 /** A row on the users page. */
@@ -54,6 +56,8 @@ export type ProfileResult = { status: "ready"; profile: Profile } | { status: "f
 export type AuthErrorCode =
   | "missingLogin" | "wrongLogin" | "noRole" | "blocked" | "badName" | "badEmail" | "emailUsed"
   | "weakPassword" | "tooMany" | "notConnected" | "failed";
+
+export type PhotoResult = "saved" | "removed" | "badPhoto" | "failed";
 
 export type SetPasswordResult = "saved" | "weakPassword" | "failed";
 

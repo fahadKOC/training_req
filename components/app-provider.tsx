@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState, useSyncExternalStore } fr
 import { useLang } from "@/components/lang-provider";
 import { seriesColor, todayIso } from "@/lib/contracts";
 import { getServerState, getState, subscribe, type AppState } from "@/lib/store";
-import type { Contract, DataResult } from "@/lib/types";
+import type { Contract, DataResult, Profile } from "@/lib/types";
 
 export interface Filters {
   from: string | null;
@@ -15,6 +15,8 @@ const noFilters: Filters = { from: null, to: null, contract: null };
 
 interface AppContextValue {
   data: DataResult;
+  /** The signed-in person. */
+  me: Profile;
   /** Admins can upload files and give roles. */
   isAdmin: boolean;
   /** null until the browser has read its saved settings. */
@@ -25,15 +27,16 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export function AppProvider({ data, isAdmin, children }: {
-  data: DataResult; isAdmin: boolean; children: React.ReactNode;
+export function AppProvider({ data, me, children }: {
+  data: DataResult; me: Profile; children: React.ReactNode;
 }) {
+  const isAdmin = me.role === "admin";
   const [filters, setFilters] = useState(noFilters);
   const state = useSyncExternalStore(subscribe, getState, getServerState);
 
   const value = useMemo<AppContextValue>(
-    () => ({ data, isAdmin, state, filters, setFilters }),
-    [data, isAdmin, state, filters],
+    () => ({ data, me, isAdmin, state, filters, setFilters }),
+    [data, me, isAdmin, state, filters],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

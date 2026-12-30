@@ -133,6 +133,14 @@ const en = {
     confirm: "Yes, delete it", cancel: "Cancel", lastAdmin: "You are the only admin. Make someone else an admin first.",
     deleteFailed: "Your account could not be deleted. Please try again.",
   },
+  photo: {
+    title: "Profile photo", hint: "Only you and the admins can see it.",
+    add: "Upload photo", change: "Change photo", remove: "Remove photo",
+    limits: "JPG, PNG or WebP, up to 10 MB. The middle of the photo is used.",
+    saved: "Your photo is saved.", removed: "Your photo was removed.",
+    badPhoto: "This photo could not be used. Choose a JPG, PNG or WebP file of up to 10 MB.",
+    failed: "Your photo could not be changed. Please try again.",
+  },
   block: {
     block: "Block", unblock: "Unblock", badge: "Blocked", title: "Block this person?",
     text: "They will not be able to open the app until you unblock them. Their account and role are kept.",
@@ -281,6 +289,14 @@ const ar: Dictionary = {
     confirmTitle: "هل تريد حذف حسابك؟", confirmText: "سيُحذف حسابك وملفك الشخصي نهائيًا. لا يمكن التراجع عن ذلك.",
     confirm: "نعم، احذفه", cancel: "إلغاء", lastAdmin: "أنت المدير الوحيد. اجعل شخصًا آخر مديرًا أولًا.",
     deleteFailed: "تعذّر حذف حسابك. يرجى المحاولة مرة أخرى.",
+  },
+  photo: {
+    title: "الصورة الشخصية", hint: "لا يراها إلا أنت والمديرون.",
+    add: "رفع صورة", change: "تغيير الصورة", remove: "حذف الصورة",
+    limits: "JPG أو PNG أو WebP، بحد أقصى 10 ميغابايت. يُستخدم الجزء الأوسط من الصورة.",
+    saved: "تم حفظ صورتك.", removed: "تم حذف صورتك.",
+    badPhoto: "تعذّر استخدام هذه الصورة. اختر ملف JPG أو PNG أو WebP لا يزيد على 10 ميغابايت.",
+    failed: "تعذّر تغيير صورتك. يرجى المحاولة مرة أخرى.",
   },
   block: {
     block: "إيقاف", unblock: "إعادة تفعيل", badge: "موقوف", title: "هل تريد إيقاف هذا المستخدم؟",
