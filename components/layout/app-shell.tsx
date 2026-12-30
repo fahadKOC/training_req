@@ -30,7 +30,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 sm:p-6 print:p-0 print:pt-4">
-          {!data.dataset ? <DataProblem />
+          {/* The profile does not need the contracts, so it opens even when they cannot be read. */}
+          {page?.key === "profile" ? children
+            : !data.dataset ? <DataProblem />
             : !state ? <p role="status" className="py-24 text-center text-muted">{t.loading}</p>
             : <>{data.status !== "ready" && <SampleNote status={data.status} />}{children}</>}
         </main>

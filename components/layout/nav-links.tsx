@@ -11,6 +11,7 @@ export const pages = [
   { key: "reports", href: "/reports" },
   { key: "data", href: "/data" },
   { key: "settings", href: "/settings" },
+  { key: "profile", href: "/profile" },
 ] as const;
 
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {

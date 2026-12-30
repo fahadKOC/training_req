@@ -20,7 +20,7 @@ export interface Dataset {
 
 /** What came back from the database. */
 export type DataResult =
-  | { status: "ready" | "readOnly" | "empty" | "notConnected"; dataset: Dataset }
+  | { status: "ready" | "empty" | "notConnected"; dataset: Dataset }
   | { status: "failed"; dataset?: undefined };
 
 export interface Settings {
@@ -31,3 +31,21 @@ export interface Settings {
 
 export type Lang = "en" | "ar";
 export type Status = "upcoming" | "active" | "expiring" | "expired";
+
+export interface Profile {
+  name: string;
+  email: string;
+  note: string;
+}
+
+export type ProfileResult = { status: "ready"; profile: Profile } | { status: "failed" };
+
+export type AuthErrorCode =
+  | "missingLogin" | "wrongLogin" | "badName" | "badEmail" | "emailUsed"
+  | "weakPassword" | "longNote" | "tooMany" | "notConnected" | "failed";
+
+/** What a sign in or sign up form gets back. The password is never sent back. */
+export interface AuthFormState {
+  error?: AuthErrorCode;
+  values?: { name?: string; email?: string; note?: string };
+}

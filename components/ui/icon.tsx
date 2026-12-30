@@ -4,6 +4,8 @@ const paths = {
   reports: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",
   data: "M4 5h16v14H4zM4 10h16M4 15h16M10 5v14",
   settings: "M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5",
+  profile: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 20c1-3.5 4-5 8-5s7 1.5 8 5",
+  logout: "M12 3v9M7 6a8 8 0 1 0 10 0",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "M6 6l12 12M18 6 6 18",
   alert: "M12 4 2.5 20h19zM12 10v4m0 3v.01",

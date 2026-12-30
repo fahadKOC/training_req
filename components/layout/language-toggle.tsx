@@ -1,9 +1,9 @@
 "use client";
 
-import { useApp } from "@/components/app-provider";
+import { useLang } from "@/components/lang-provider";
 
 export function LanguageToggle() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t } = useLang();
   const next = lang === "en" ? "ar" : "en";
   return (
     <button type="button" lang={next} onClick={() => setLang(next)}

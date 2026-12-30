@@ -1,10 +1,10 @@
 import type { IssueCode } from "./excel";
-import type { Lang } from "./types";
+import type { AuthErrorCode, Lang } from "./types";
 
 const en = {
   appName: "Contracts Overview",
   system: "Internal reporting system",
-  nav: { overview: "Overview", upload: "Upload Excel", reports: "Reports", data: "Data", settings: "Settings" },
+  nav: { overview: "Overview", upload: "Upload Excel", reports: "Reports", data: "Data", settings: "Settings", profile: "Profile" },
   openMenu: "Open menu",
   closeMenu: "Close menu",
   mainMenu: "Main menu",
@@ -91,13 +91,40 @@ const en = {
   },
   db: {
     empty: "The database is empty, so made-up sample data is shown. Upload an Excel file to start.",
-    readOnly: "This is the made-up sample saved in Supabase. You can only view it. To save files and notes, add the Supabase secret key to the .env.local file.",
     notConnected: "Made-up sample data is shown because the database is not connected. Files you upload cannot be saved until the Supabase secret key is in the .env.local file.",
     failed: "The contracts could not be loaded",
     failedHint: "The database did not answer correctly. Check the internet connection and the Supabase key, then try again.",
     retry: "Try again", saving: "Saving…", notSaved: "This could not be saved to the database. Please try again.",
   },
   notes: { title: "Notes", hint: "Uploading a file never changes these notes.", save: "Save note", saved: "Saved" },
+  auth: {
+    signIn: "Sign in", signUp: "Sign up", wait: "Please wait…",
+    signInIntro: "Use your email and password to open the app.", signUpIntro: "Create an account to open the app.",
+    noAccount: "No account yet?", haveAccount: "Already have an account?",
+    name: "Name", nameHint: "Training app: use a made-up name, not your real one.",
+    email: "Email", password: "Password", passwordHint: "At least 8 characters.",
+    note: "Note", noteOptional: "Note (optional)",
+    errors: {
+      missingLogin: "Type your email and password.",
+      wrongLogin: "The email or password is not correct.",
+      badName: "Type a name of up to 100 characters.",
+      badEmail: "Type a valid email address.",
+      emailUsed: "This email already has an account. Sign in instead.",
+      weakPassword: "Choose a password of at least 8 characters that is not too long or too easy to guess.",
+      longNote: "The note can have up to 1,000 characters.",
+      tooMany: "Too many tries. Wait a few minutes, then try again.",
+      notConnected: "The app is not connected to Supabase. Check the keys in the .env.local file.",
+      failed: "Something went wrong. Check the internet connection, then try again.",
+    } as Record<AuthErrorCode, string>,
+  },
+  profile: {
+    intro: "Your account information.", details: "Your information",
+    passwordHint: "Your password is saved scrambled, so it cannot be shown.", noNote: "No note",
+    loadFailed: "Your profile could not be loaded. Please reload the page.",
+    logOut: "Log out", delete: "Delete account", deleteHint: "Removes your account and profile. The contracts stay.",
+    confirmTitle: "Delete your account?", confirmText: "Your account and profile will be deleted for good. This cannot be undone.",
+    confirm: "Yes, delete it", cancel: "Cancel", deleteFailed: "Your account could not be deleted. Please try again.",
+  },
   notFound: "This page does not exist.", backHome: "Go to Overview",
 };
 
@@ -106,7 +133,7 @@ export type Dictionary = typeof en;
 const ar: Dictionary = {
   appName: "نظرة عامة على العقود",
   system: "نظام تقارير داخلي",
-  nav: { overview: "نظرة عامة", upload: "تحميل ملف إكسل", reports: "التقارير", data: "البيانات", settings: "الإعدادات" },
+  nav: { overview: "نظرة عامة", upload: "تحميل ملف إكسل", reports: "التقارير", data: "البيانات", settings: "الإعدادات", profile: "الملف الشخصي" },
   openMenu: "فتح القائمة",
   closeMenu: "إغلاق القائمة",
   mainMenu: "القائمة الرئيسية",
@@ -193,13 +220,40 @@ const ar: Dictionary = {
   },
   db: {
     empty: "قاعدة البيانات فارغة، لذلك تظهر بيانات تجريبية غير حقيقية. حمّل ملف إكسل للبدء.",
-    readOnly: "هذه بيانات تجريبية غير حقيقية محفوظة في Supabase، وهي للعرض فقط. لحفظ الملفات والملاحظات، أضف مفتاح Supabase السري إلى الملف \u2066.env.local\u2069.",
     notConnected: "تظهر بيانات تجريبية غير حقيقية لأن قاعدة البيانات غير متصلة. لا يمكن حفظ الملفات التي تحمّلها حتى يُضاف مفتاح Supabase السري إلى الملف \u2066.env.local\u2069.",
     failed: "تعذّر تحميل العقود",
     failedHint: "لم تستجب قاعدة البيانات بشكل صحيح. تحقق من الاتصال بالإنترنت ومن مفتاح Supabase، ثم حاول مرة أخرى.",
     retry: "إعادة المحاولة", saving: "جارٍ الحفظ…", notSaved: "تعذّر الحفظ في قاعدة البيانات. يرجى المحاولة مرة أخرى.",
   },
   notes: { title: "الملاحظات", hint: "تحميل ملف جديد لا يغيّر هذه الملاحظات.", save: "حفظ الملاحظة", saved: "تم الحفظ" },
+  auth: {
+    signIn: "تسجيل الدخول", signUp: "إنشاء حساب", wait: "يرجى الانتظار…",
+    signInIntro: "استخدم بريدك الإلكتروني وكلمة المرور لفتح التطبيق.", signUpIntro: "أنشئ حسابًا لفتح التطبيق.",
+    noAccount: "ليس لديك حساب؟", haveAccount: "لديك حساب بالفعل؟",
+    name: "الاسم", nameHint: "تطبيق تدريبي: استخدم اسمًا وهميًا، وليس اسمك الحقيقي.",
+    email: "البريد الإلكتروني", password: "كلمة المرور", passwordHint: "8 أحرف على الأقل.",
+    note: "ملاحظة", noteOptional: "ملاحظة (اختياري)",
+    errors: {
+      missingLogin: "اكتب بريدك الإلكتروني وكلمة المرور.",
+      wrongLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      badName: "اكتب اسمًا لا يزيد على 100 حرف.",
+      badEmail: "اكتب بريدًا إلكترونيًا صحيحًا.",
+      emailUsed: "يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول بدلًا من ذلك.",
+      weakPassword: "اختر كلمة مرور من 8 أحرف على الأقل، وليست طويلة جدًا أو سهلة التخمين.",
+      longNote: "الحد الأقصى للملاحظة 1000 حرف.",
+      tooMany: "محاولات كثيرة. انتظر بضع دقائق، ثم حاول مرة أخرى.",
+      notConnected: "التطبيق غير متصل بـ Supabase. تحقق من المفاتيح في الملف \u2066.env.local\u2069.",
+      failed: "حدث خطأ. تحقق من الاتصال بالإنترنت، ثم حاول مرة أخرى.",
+    },
+  },
+  profile: {
+    intro: "معلومات حسابك.", details: "معلوماتك",
+    passwordHint: "تُحفظ كلمة المرور مشفّرة، لذلك لا يمكن عرضها.", noNote: "لا توجد ملاحظة",
+    loadFailed: "تعذّر تحميل ملفك الشخصي. يرجى إعادة تحميل الصفحة.",
+    logOut: "تسجيل الخروج", delete: "حذف الحساب", deleteHint: "يحذف حسابك وملفك الشخصي. تبقى العقود كما هي.",
+    confirmTitle: "هل تريد حذف حسابك؟", confirmText: "سيُحذف حسابك وملفك الشخصي نهائيًا. لا يمكن التراجع عن ذلك.",
+    confirm: "نعم، احذفه", cancel: "إلغاء", deleteFailed: "تعذّر حذف حسابك. يرجى المحاولة مرة أخرى.",
+  },
   notFound: "هذه الصفحة غير موجودة.", backHome: "الانتقال إلى النظرة العامة",
 };
 

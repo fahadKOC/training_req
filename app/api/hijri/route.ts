@@ -1,9 +1,11 @@
+import { getUser } from "@/lib/auth";
 import type { HijriDate } from "@/lib/hijri";
 
 const API = "https://api.aladhan.com/v1/timingsByCity";
 
 /** Looks up one Gregorian date (YYYY-MM-DD) in the Aladhan API for Kuwait. */
 export async function GET(request: Request) {
+  if (!(await getUser())) return Response.json({ error: "Sign in first" }, { status: 401 });
   const date = new URL(request.url).searchParams.get("date") ?? "";
   const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!parts || Number.isNaN(Date.parse(date))) {
