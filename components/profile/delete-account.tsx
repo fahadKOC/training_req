@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { useLang } from "@/components/lang-provider";
 import { Button } from "@/components/ui/button";
+import { dialogClass } from "@/components/ui/dialog";
 import { deleteAccount } from "@/lib/auth-actions";
 
 /** The delete button and the question it asks first. */
@@ -22,7 +23,7 @@ export function DeleteAccount() {
     <>
       <Button variant="danger" onClick={ask}>{p.delete}</Button>
       <dialog ref={dialog} aria-labelledby="delete-title" onCancel={(e) => busy && e.preventDefault()}
-        className="m-auto w-full max-w-[min(26rem,calc(100vw-2rem))] rounded-lg p-5 text-navy backdrop:bg-navy/50">
+        className={dialogClass}>
         <h2 id="delete-title" className="font-semibold">{p.confirmTitle}</h2>
         <p className="mt-2 text-sm">{p.confirmText}</p>
         {problem && <p role="alert" className="mt-3 text-sm text-red-800">{problem === "lastAdmin" ? p.lastAdmin : p.deleteFailed}</p>}

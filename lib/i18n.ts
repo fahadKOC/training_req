@@ -132,6 +132,13 @@ const en = {
     confirm: "Yes, delete it", cancel: "Cancel", lastAdmin: "You are the only admin. Make someone else an admin first.",
     deleteFailed: "Your account could not be deleted. Please try again.",
   },
+  setPassword: {
+    button: "New password", title: "Set a new password", label: "New password",
+    hint: "At least 8 characters. Give it to the person privately: it is not shown again.",
+    save: "Save password", cancel: "Cancel", close: "Close",
+    saved: "The new password is saved. The old one no longer works.",
+    failed: "The password could not be changed. Please try again.",
+  },
   notFound: "This page does not exist.", backHome: "Go to Overview",
 };
 
@@ -267,6 +274,13 @@ const ar: Dictionary = {
     confirmTitle: "هل تريد حذف حسابك؟", confirmText: "سيُحذف حسابك وملفك الشخصي نهائيًا. لا يمكن التراجع عن ذلك.",
     confirm: "نعم، احذفه", cancel: "إلغاء", lastAdmin: "أنت المدير الوحيد. اجعل شخصًا آخر مديرًا أولًا.",
     deleteFailed: "تعذّر حذف حسابك. يرجى المحاولة مرة أخرى.",
+  },
+  setPassword: {
+    button: "كلمة مرور جديدة", title: "تعيين كلمة مرور جديدة", label: "كلمة المرور الجديدة",
+    hint: "8 أحرف على الأقل. سلّمها للشخص بشكل خاص، فلن تظهر مرة أخرى.",
+    save: "حفظ كلمة المرور", cancel: "إلغاء", close: "إغلاق",
+    saved: "تم حفظ كلمة المرور الجديدة. كلمة المرور القديمة لم تعد تعمل.",
+    failed: "تعذّر تغيير كلمة المرور. يرجى المحاولة مرة أخرى.",
   },
   notFound: "هذه الصفحة غير موجودة.", backHome: "الانتقال إلى النظرة العامة",
 };

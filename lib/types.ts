@@ -53,6 +53,8 @@ export type AuthErrorCode =
   | "missingLogin" | "wrongLogin" | "noRole" | "badName" | "badEmail" | "emailUsed"
   | "weakPassword" | "tooMany" | "notConnected" | "failed";
 
+export type SetPasswordResult = "saved" | "weakPassword" | "failed";
+
 /** What a sign in or sign up form gets back. The password is never sent back. */
 export interface AuthFormState {
   error?: AuthErrorCode;

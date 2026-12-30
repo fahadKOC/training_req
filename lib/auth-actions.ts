@@ -4,12 +4,15 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionClient, getUser, isAdmin } from "./auth";
 import { getDb } from "./db";
-import { toRole, type AuthErrorCode, type AuthFormState } from "./types";
+import { toRole, type AuthErrorCode, type AuthFormState, type SetPasswordResult } from "./types";
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name);
   return typeof value === "string" ? value : "";
 };
+
+/** Supabase cannot store passwords longer than 72 bytes. */
+const isGoodLength = (password: string) => password.length >= 8 && Buffer.byteLength(password) <= 72;
 
 function errorCode(code: string | undefined): AuthErrorCode {
   switch (code) {
@@ -51,8 +54,7 @@ export async function signUp(_: AuthFormState, form: FormData): Promise<AuthForm
   const fail = (error: AuthErrorCode): AuthFormState => ({ error, values: { name, email } });
   if (!name || name.length > 100) return fail("badName");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("badEmail");
-  // Supabase cannot store passwords longer than 72 bytes.
-  if (password.length < 8 || Buffer.byteLength(password) > 72) return fail("weakPassword");
+  if (!isGoodLength(password)) return fail("weakPassword");
 
   // Public sign up is off in Supabase, so accounts can only be made here, with the secret key.
   const db = getDb();
@@ -73,6 +75,25 @@ export async function signUp(_: AuthFormState, form: FormData): Promise<AuthForm
     return fail("failed");
   }
   return { done: true };
+}
+
+/**
+ * Lets an admin set a new password for someone else, which also signs that person out everywhere.
+ * It takes a form because the development log prints plain values, and a password must not end up there.
+ */
+export async function setPassword(form: FormData): Promise<SetPasswordResult> {
+  const userId = text(form, "userId");
+  const password = text(form, "password");
+  const me = await getUser();
+  if (!me || !userId || me.id === userId || !(await isAdmin())) return "failed";
+  if (!isGoodLength(password)) return "weakPassword";
+  const db = getDb();
+  if (!db) return "failed";
+  const { error } = await db.auth.admin.updateUserById(userId, { password });
+  if (!error) return "saved";
+  if (errorCode(error.code) === "weakPassword") return "weakPassword";
+  console.error("Setting the password failed:", error);
+  return "failed";
 }
 
 /** Signs out of this browser only. */
