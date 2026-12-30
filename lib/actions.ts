@@ -36,6 +36,20 @@ export async function saveRole(userId: string, role: Role) {
   return true;
 }
 
+/** Stops a user from entering, or lets them back in. Returns false when nothing was saved. */
+export async function saveBlocked(userId: string, blocked: boolean) {
+  const me = await getUser();
+  // Blocking yourself could leave the app without an admin.
+  if (!me || me.id === userId || typeof blocked !== "boolean" || !(await isAdmin())) return false;
+  const db = getDb();
+  if (!db) return false;
+  const { data, error } = await db.from("profiles").update({ blocked }).eq("id", userId).select("id");
+  if (error) console.error("Blocking or unblocking failed:", error);
+  if (error || !data.length) return false;
+  revalidatePath("/", "layout");
+  return true;
+}
+
 /** An account made directly in Supabase has no profile yet. Its email stands in for the name. */
 async function addProfile(db: NonNullable<ReturnType<typeof getDb>>, id: string, role: Role) {
   const { data } = await db.auth.admin.getUserById(id);

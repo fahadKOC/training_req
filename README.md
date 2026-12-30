@@ -25,6 +25,7 @@ Every screen needs sign in with an email and password. Without the publishable k
 - A `user` can view and export. An `admin` can also upload files and change roles on the Users page. To make the first admin, set `role` to `admin` in the `profiles` table in Supabase.
 - Contract notes are not shown in the app. The old ones are still in the `contracts` table.
 - Deleting an account removes the user and their profile. Contracts stay.
+- An admin can block someone on the Users page and unblock them later. The account and role are kept.
 - There is no "forgot password" page. An admin can set a new password for someone else on the Users page.
 - The database change is recorded in `supabase/migrations`.
 

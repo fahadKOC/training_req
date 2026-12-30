@@ -38,19 +38,21 @@ export const toRole = (value: unknown): Role | null => roles.find((r) => r === v
 export interface Profile {
   name: string;
   email: string;
-  /** Only "admin" and "user" may enter the app. null means no access. */
+  /** Only "admin" and "user" may enter the app. null means no access, also when blocked. */
   role: Role | null;
 }
 
 /** A row on the users page. */
 export interface AppUser extends Profile {
   id: string;
+  /** Stopped by an admin. The role is kept for later. */
+  blocked: boolean;
 }
 
 export type ProfileResult = { status: "ready"; profile: Profile } | { status: "failed" };
 
 export type AuthErrorCode =
-  | "missingLogin" | "wrongLogin" | "noRole" | "badName" | "badEmail" | "emailUsed"
+  | "missingLogin" | "wrongLogin" | "noRole" | "blocked" | "badName" | "badEmail" | "emailUsed"
   | "weakPassword" | "tooMany" | "notConnected" | "failed";
 
 export type SetPasswordResult = "saved" | "weakPassword" | "failed";

@@ -15,19 +15,19 @@ export async function loadUsers(): Promise<AppUser[] | null> {
       console.error("Reading the users failed:", error);
       return null;
     }
-    for (const u of data.users) users.push({ id: u.id, email: u.email ?? "", name: "", role: null });
+    for (const u of data.users) users.push({ id: u.id, email: u.email ?? "", name: "", role: null, blocked: false });
     if (data.users.length < PAGE) break;
   }
   const byId = new Map(users.map((u) => [u.id, u]));
   for (let from = 0; ; from += PAGE) {
-    const { data, error } = await db.from("profiles").select("id, name, role").order("id").range(from, from + PAGE - 1);
+    const { data, error } = await db.from("profiles").select("id, name, role, blocked").order("id").range(from, from + PAGE - 1);
     if (error) {
       console.error("Reading the profiles failed:", error);
       return null;
     }
     for (const p of data) {
       const user = byId.get(p.id);
-      if (user) Object.assign(user, { name: p.name, role: toRole(p.role) });
+      if (user) Object.assign(user, { name: p.name, role: toRole(p.role), blocked: p.blocked });
     }
     if (data.length < PAGE) break;
   }

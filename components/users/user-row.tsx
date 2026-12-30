@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { controlClass } from "@/components/ui/field";
 import { saveRole } from "@/lib/actions";
 import { roles, type AppUser, type Role } from "@/lib/types";
+import { BlockUser } from "./block-user";
 import { SetPassword } from "./set-password";
 
 /** One user, with a list to choose their role and a button to save it. */
@@ -23,7 +24,10 @@ export function UserRow({ user, isMe }: { user: AppUser; isMe: boolean }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
       <div className="min-w-0 text-sm wrap-anywhere">
-        <p className="font-medium"><bdi>{user.name || "–"}</bdi></p>
+        <p className="font-medium">
+          <bdi>{user.name || "–"}</bdi>
+          {user.blocked && <span className="ms-2 inline-block rounded bg-red-50 px-2 py-0.5 text-xs text-red-800">{t.block.badge}</span>}
+        </p>
         <p className="text-muted"><bdi>{user.email}</bdi></p>
       </div>
       {/* Admins cannot change their own role, so there is always at least one admin. */}
@@ -39,6 +43,8 @@ export function UserRow({ user, isMe }: { user: AppUser; isMe: boolean }) {
           </select>
           <Button disabled={busy || !role || role === user.role} onClick={save}>{busy ? t.db.saving : u.save}</Button>
           <SetPassword user={user} />
+          {/* Someone waiting for a role cannot enter anyway. */}
+          {(user.role || user.blocked) && <BlockUser user={user} />}
         </div>
       )}
     </li>
