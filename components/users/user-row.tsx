@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useLang } from "@/components/lang-provider";
+import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { controlClass } from "@/components/ui/field";
 import { saveRole } from "@/lib/actions";
@@ -23,12 +24,15 @@ export function UserRow({ user, isMe }: { user: AppUser; isMe: boolean }) {
   });
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
-      <div className="min-w-0 text-sm wrap-anywhere">
-        <p className="font-medium">
-          <bdi>{user.name || "–"}</bdi>
-          {user.blocked && <span className="ms-2 inline-block rounded bg-red-50 px-2 py-0.5 text-xs text-red-800">{t.block.badge}</span>}
-        </p>
-        <p className="text-muted"><bdi>{user.email}</bdi></p>
+      <div className="flex min-w-0 items-center gap-3">
+        <Avatar name={user.name || user.email} photo={user.photo} className="size-10 text-sm" />
+        <div className="min-w-0 text-sm wrap-anywhere">
+          <p className="font-medium">
+            <bdi>{user.name || "–"}</bdi>
+            {user.blocked && <span className="ms-2 inline-block rounded bg-red-50 px-2 py-0.5 text-xs text-red-800">{t.block.badge}</span>}
+          </p>
+          <p className="text-muted"><bdi>{user.email}</bdi></p>
+        </div>
       </div>
       {/* Admins cannot change their own role, so there is always at least one admin. */}
       {isMe ? <p className="text-sm">{user.role && t.roles[user.role]} <span className="text-muted">({u.you})</span></p> : (

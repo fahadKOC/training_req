@@ -10,6 +10,7 @@ import { pages } from "./nav-links";
 import { Sidebar } from "./sidebar";
 import { SampleNote } from "./sample-note";
 import { SourceNote } from "./source-note";
+import { UserBadge } from "./user-badge";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t, data, state } = useApp();
@@ -24,9 +25,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 border-b border-line bg-white print:static">
-          <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6">
+          {/* On phones the data note moves to a second line, so the name has room. */}
+          <div className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:flex-nowrap sm:px-6">
             <div className="print:hidden"><MobileMenu /></div>
-            {state && data.dataset ? <SourceNote /> : <span className="flex-1" />}
+            {state && data.dataset ? <SourceNote /> : <span className="hidden flex-1 sm:block" />}
+            <div className="min-w-0 flex-1 sm:flex-none print:hidden"><UserBadge /></div>
             <div className="flex shrink-0 gap-2 print:hidden"><LanguageToggle /><LogOutButton compact /></div>
           </div>
         </header>

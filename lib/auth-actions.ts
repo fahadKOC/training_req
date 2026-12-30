@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionClient, getRole, getUser, isAdmin } from "./auth";
 import { getDb } from "./db";
+import { deletePhotoFile } from "./photos";
 import { toRole, type AuthErrorCode, type AuthFormState, type SetPasswordResult } from "./types";
 
 const text = (form: FormData, name: string) => {
@@ -104,7 +105,7 @@ export async function signOut(): Promise<never> {
   redirect("/sign-in");
 }
 
-/** Deletes the signed-in user and their profile. Contracts stay. Returns why when nothing was deleted. */
+/** Deletes the signed-in user, their profile and their photo. Contracts stay. Returns why when nothing was deleted. */
 export async function deleteAccount(): Promise<"failed" | "lastAdmin"> {
   const user = await getUser();
   if (!user || !(await getRole())) redirect("/sign-in");
@@ -117,10 +118,12 @@ export async function deleteAccount(): Promise<"failed" | "lastAdmin"> {
     if (error) return "failed";
     if (!count) return "lastAdmin";
   }
+  const { data: profile } = await db.from("profiles").select("photo").eq("id", user.id).maybeSingle();
   const { error } = await db.auth.admin.deleteUser(user.id);
   if (error) {
     console.error("Deleting the account failed:", error);
     return "failed";
   }
+  await deletePhotoFile(db, profile?.photo);
   return signOut();
 }
