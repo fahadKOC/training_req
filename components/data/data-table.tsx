@@ -2,7 +2,6 @@
 
 import { useApp, useReport } from "@/components/app-provider";
 import { ContractNumber } from "@/components/ui/contract-number";
-import { NoteText } from "@/components/ui/note-text";
 import { sumPayments } from "@/lib/contracts";
 import type { Contract } from "@/lib/types";
 
@@ -21,7 +20,6 @@ export function DataTable({ rows }: { rows: Contract[] }) {
             <th scope="col" className={th}>{t.table.unit}</th>
             <th scope="col" className={th}>{t.table.start}</th>
             <th scope="col" className={th}>{t.table.expiry}</th>
-            <th scope="col" className={th}>{t.notes.title}</th>
             {dataset.months.map((m) => <th key={m} scope="col" className={`${th} text-end!`}>{f.month(m)}</th>)}
             <th scope="col" className={`${th} text-end!`}>{t.table.total}</th>
           </tr>
@@ -34,7 +32,6 @@ export function DataTable({ rows }: { rows: Contract[] }) {
               <td className={td}><bdi>{c.unit}</bdi></td>
               <td className={td}>{f.date(c.start)}</td>
               <td className={td}>{f.date(c.expiry)}</td>
-              <td className="min-w-48 px-3 py-3"><NoteText value={c.notes} /></td>
               {dataset.months.map((m) => <td key={m} className={`${td} text-end tabular-nums`}>{f.amount(c.payments[m] ?? 0)}</td>)}
               <td className={`${td} text-end font-semibold tabular-nums`}>{f.amount(sumPayments(c, dataset.months))}</td>
             </tr>

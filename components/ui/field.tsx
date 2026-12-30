@@ -43,11 +43,3 @@ export function TextField({ label, hint, invalid, ...props }: LabelledProps & Re
     </Labelled>
   );
 }
-
-export function TextAreaField({ label, hint, invalid, ...props }: LabelledProps & React.ComponentProps<"textarea">) {
-  return (
-    <Labelled label={label} hint={hint}>
-      <textarea {...props} aria-invalid={invalid || undefined} className={inputClass} />
-    </Labelled>
-  );
-}

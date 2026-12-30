@@ -15,6 +15,8 @@ const noFilters: Filters = { from: null, to: null, contract: null };
 
 interface AppContextValue {
   data: DataResult;
+  /** Admins can upload files and give roles. */
+  isAdmin: boolean;
   /** null until the browser has read its saved settings. */
   state: AppState | null;
   filters: Filters;
@@ -23,13 +25,15 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export function AppProvider({ data, children }: { data: DataResult; children: React.ReactNode }) {
+export function AppProvider({ data, isAdmin, children }: {
+  data: DataResult; isAdmin: boolean; children: React.ReactNode;
+}) {
   const [filters, setFilters] = useState(noFilters);
   const state = useSyncExternalStore(subscribe, getState, getServerState);
 
   const value = useMemo<AppContextValue>(
-    () => ({ data, state, filters, setFilters }),
-    [data, state, filters],
+    () => ({ data, isAdmin, state, filters, setFilters }),
+    [data, isAdmin, state, filters],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

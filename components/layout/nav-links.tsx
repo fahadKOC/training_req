@@ -11,16 +11,20 @@ export const pages = [
   { key: "reports", href: "/reports" },
   { key: "data", href: "/data" },
   { key: "settings", href: "/settings" },
+  { key: "users", href: "/users" },
   { key: "profile", href: "/profile" },
 ] as const;
 
+/** Pages that only an admin can open. The server checks this too. */
+const adminOnly: string[] = ["upload", "users"];
+
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const { t } = useApp();
+  const { t, isAdmin } = useApp();
   const path = usePathname();
   return (
     <nav aria-label={t.mainMenu}>
       <ul className="space-y-1">
-        {pages.map(({ key, href }) => {
+        {pages.filter((p) => isAdmin || !adminOnly.includes(p.key)).map(({ key, href }) => {
           const current = path === href;
           return (
             <li key={key}>

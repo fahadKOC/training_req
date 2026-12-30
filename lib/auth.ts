@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { createSessionClient } from "./session";
-import type { ProfileResult } from "./types";
+import { toRole, type ProfileResult } from "./types";
 
 export async function getSessionClient() {
   const store = await cookies();
@@ -26,14 +26,22 @@ export const getUser = cache(async () => {
   return data.user;
 });
 
+/** The signed-in user's role, or null when they may not enter. Read each time, so changes apply at once. */
+export const getRole = cache(async () => {
+  const result = await loadProfile();
+  return result.status === "ready" ? result.profile.role : null;
+});
+
+export const isAdmin = async () => (await getRole()) === "admin";
+
 /** The signed-in user's own profile. Database rules hide everyone else's. */
 export async function loadProfile(): Promise<ProfileResult> {
   const [client, user] = await Promise.all([getSessionClient(), getUser()]);
   if (!client || !user) return { status: "failed" };
-  const { data, error } = await client.from("profiles").select("name, note").eq("id", user.id).maybeSingle();
+  const { data, error } = await client.from("profiles").select("name, role").eq("id", user.id).maybeSingle();
   if (error) {
     console.error("Reading the profile failed:", error);
     return { status: "failed" };
   }
-  return { status: "ready", profile: { name: data?.name ?? "", email: user.email ?? "", note: data?.note ?? "" } };
+  return { status: "ready", profile: { name: data?.name ?? "", email: user.email ?? "", role: toRole(data?.role) } };
 }

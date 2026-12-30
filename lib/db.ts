@@ -21,12 +21,12 @@ async function readContracts(db: Db) {
   const contracts: Contract[] = [];
   for (let from = 0; ; from += PAGE) {
     const { data } = await db.from("contracts")
-      .select("contract_number, title, unit, start_date, expiry_date, notes")
+      .select("contract_number, title, unit, start_date, expiry_date")
       .order("contract_number").range(from, from + PAGE - 1).throwOnError();
     for (const c of data) {
       contracts.push({
         number: c.contract_number, title: c.title, unit: c.unit,
-        start: c.start_date, expiry: c.expiry_date, notes: c.notes ?? "", payments: {},
+        start: c.start_date, expiry: c.expiry_date, payments: {},
       });
     }
     if (data.length < PAGE) return contracts;

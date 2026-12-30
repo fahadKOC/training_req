@@ -10,17 +10,14 @@ export function DeleteAccount() {
   const { t } = useLang();
   const p = t.profile;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [failed, setFailed] = useState(false);
+  const [problem, setProblem] = useState<"failed" | "lastAdmin" | null>(null);
   const [busy, start] = useTransition();
   const ask = () => {
-    setFailed(false);
+    setProblem(null);
     dialog.current?.showModal();
   };
   // On success the server opens the sign in page, so only a failure comes back here.
-  const remove = () => start(async () => {
-    const result = await deleteAccount();
-    if (result === false) setFailed(true);
-  });
+  const remove = () => start(async () => setProblem(await deleteAccount()));
   return (
     <>
       <Button variant="danger" onClick={ask}>{p.delete}</Button>
@@ -28,7 +25,7 @@ export function DeleteAccount() {
         className="m-auto w-full max-w-[min(26rem,calc(100vw-2rem))] rounded-lg p-5 text-navy backdrop:bg-navy/50">
         <h2 id="delete-title" className="font-semibold">{p.confirmTitle}</h2>
         <p className="mt-2 text-sm">{p.confirmText}</p>
-        {failed && <p role="alert" className="mt-3 text-sm text-red-800">{p.deleteFailed}</p>}
+        {problem && <p role="alert" className="mt-3 text-sm text-red-800">{problem === "lastAdmin" ? p.lastAdmin : p.deleteFailed}</p>}
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button autoFocus disabled={busy} onClick={() => dialog.current?.close()}>{p.cancel}</Button>
           <Button variant="danger" disabled={busy} onClick={remove}>{busy ? t.auth.wait : p.confirm}</Button>

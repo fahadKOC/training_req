@@ -23,7 +23,7 @@ export function ProfileDetails({ profile }: { profile: Profile }) {
       <Row label={a.name}><bdi>{profile.name || "–"}</bdi></Row>
       <Row label={a.email}><bdi>{profile.email}</bdi></Row>
       <Row label={a.password} hint={t.profile.passwordHint}><span aria-hidden>••••••••</span></Row>
-      <Row label={a.note}><bdi className="whitespace-pre-wrap">{profile.note || t.profile.noNote}</bdi></Row>
+      {profile.role === "admin" && <Row label={t.profile.role}>{t.roles.admin}</Row>}
     </dl>
   );
 }

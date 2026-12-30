@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useLang } from "@/components/lang-provider";
-import { TextAreaField, TextField } from "@/components/ui/field";
+import { TextField } from "@/components/ui/field";
 import { signUp } from "@/lib/auth-actions";
 import { AuthForm } from "./auth-form";
 
@@ -19,8 +19,6 @@ export function SignUpScreen() {
         defaultValue={values?.email} invalid={error === "badEmail" || error === "emailUsed"} />
       <TextField label={a.password} hint={a.passwordHint} name="password" type="password" dir="ltr"
         autoComplete="new-password" required invalid={error === "weakPassword"} />
-      <TextAreaField label={a.noteOptional} name="note" dir="auto" rows={3} maxLength={1000}
-        defaultValue={values?.note} invalid={error === "longNote"} />
     </AuthForm>
   );
 }
