@@ -9,13 +9,24 @@ npm install
 npm run dev
 ```
 
-Before the first run, copy `.env.example` to `.env.local` and add the Supabase address and secret key. The key is only used on the server. Never share it.
+Before the first run, copy `.env.example` to `.env.local` and add the Supabase address, publishable key and secret key. The secret key is only used on the server. Never share it.
 
-There is no sign in, so the app only opens on the computer it runs on.
+The app only opens on the computer it runs on.
 
 Then open http://localhost:3000.
 
-Without the secret key, the app can only show the three made-up `SAMPLE-` contracts. It reads them with `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which has access to those rows only.
+## Sign in
+
+Every screen needs sign in with an email and password. Without the publishable key nobody can sign in, and without the secret key nobody can sign up.
+
+- Supabase Auth keeps the email and the scrambled password. The `profiles` table keeps the name and role, and each user can read only their own row.
+- Public sign up is off in Supabase. The app's server creates the accounts, so people can only join through the sign up page. Emails are not confirmed.
+- Only accounts whose role is `admin` or `user` can enter. An account made directly in Supabase has no role until an admin gives it one.
+- Everyone signs up as a `user`, who can view and export. An `admin` can also upload files and change roles on the Users page. To make the first admin, set `role` to `admin` in the `profiles` table in Supabase.
+- Contract notes are not shown in the app. The old ones are still in the `contracts` table.
+- Deleting an account removes the user and their profile. Contracts stay.
+- There is no "forgot password" page.
+- The database change is recorded in `supabase/migrations`.
 
 ## Excel layout
 

@@ -6,24 +6,13 @@ import type { Contract, DataResult } from "./types";
 // Supabase returns at most this many rows at a time.
 const PAGE = 1000;
 
-const address = () => process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const connect = (url: string, key: string) =>
-  createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-
 /** null when .env.local has no address or secret key yet. The secret key must never reach the browser. */
 export function getDb() {
-  const url = address();
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
   // A publishable key cannot open the tables, so it counts as no key.
   if (!url || !key || key.startsWith("sb_publishable_")) return null;
-  return connect(url, key);
-}
-
-/** With the publishable key, Supabase only shows the made-up sample contracts. */
-function getSampleDb() {
-  const url = address();
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  return url && key ? connect(url, key) : null;
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 type Db = NonNullable<ReturnType<typeof getDb>>;
@@ -32,12 +21,12 @@ async function readContracts(db: Db) {
   const contracts: Contract[] = [];
   for (let from = 0; ; from += PAGE) {
     const { data } = await db.from("contracts")
-      .select("contract_number, title, unit, start_date, expiry_date, notes")
+      .select("contract_number, title, unit, start_date, expiry_date")
       .order("contract_number").range(from, from + PAGE - 1).throwOnError();
     for (const c of data) {
       contracts.push({
         number: c.contract_number, title: c.title, unit: c.unit,
-        start: c.start_date, expiry: c.expiry_date, notes: c.notes ?? "", payments: {},
+        start: c.start_date, expiry: c.expiry_date, payments: {},
       });
     }
     if (data.length < PAGE) return contracts;
@@ -63,19 +52,18 @@ async function readPayments(db: Db, contracts: Contract[]) {
 
 /** Everything the screens show. With no key, or an empty database, it is the made-up sample. */
 export async function loadData(): Promise<DataResult> {
-  const fullDb = getDb();
-  const db = fullDb ?? getSampleDb();
+  const db = getDb();
   if (!db) return { status: "notConnected", dataset: sampleDataset };
   try {
     const contracts = await readContracts(db);
-    if (!contracts.length) return { status: fullDb ? "empty" : "notConnected", dataset: sampleDataset };
+    if (!contracts.length) return { status: "empty", dataset: sampleDataset };
     const [months, { data: uploads }] = await Promise.all([
       readPayments(db, contracts),
       db.from("uploads").select("file_name").order("id", { ascending: false }).limit(1).throwOnError(),
     ]);
     // The screens need at least one month, even before any payment is saved.
     if (!months.length) months.push(new Date().toISOString().slice(0, 7));
-    return { status: fullDb ? "ready" : "readOnly", dataset: { fileName: uploads[0]?.file_name ?? "Supabase", months, contracts } };
+    return { status: "ready", dataset: { fileName: uploads[0]?.file_name ?? "Supabase", months, contracts } };
   } catch (error) {
     console.error("Reading from Supabase failed:", error);
     return { status: "failed" };

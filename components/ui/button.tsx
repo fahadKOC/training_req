@@ -3,6 +3,7 @@ import { Icon, type IconName } from "./icon";
 const styles = {
   primary: "bg-brand text-white hover:bg-navy",
   secondary: "border border-slate-300 bg-white text-navy hover:bg-slate-50",
+  danger: "bg-red-700 text-white hover:bg-red-800",
 };
 
 export function Button({

@@ -1,11 +1,10 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, useSyncExternalStore } from "react";
+import { useLang } from "@/components/lang-provider";
 import { seriesColor, todayIso } from "@/lib/contracts";
-import { createFormat, type Format } from "@/lib/format";
-import { dictionaries, type Dictionary } from "@/lib/i18n";
 import { getServerState, getState, subscribe, type AppState } from "@/lib/store";
-import type { Contract, DataResult, Lang } from "@/lib/types";
+import type { Contract, DataResult } from "@/lib/types";
 
 export interface Filters {
   from: string | null;
@@ -15,11 +14,9 @@ export interface Filters {
 const noFilters: Filters = { from: null, to: null, contract: null };
 
 interface AppContextValue {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-  t: Dictionary;
-  f: Format;
   data: DataResult;
+  /** Admins can upload files and give roles. */
+  isAdmin: boolean;
   /** null until the browser has read its saved settings. */
   state: AppState | null;
   filters: Filters;
@@ -28,38 +25,25 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export function AppProvider({ initialLang, data, children }: {
-  initialLang: Lang; data: DataResult; children: React.ReactNode;
+export function AppProvider({ data, isAdmin, children }: {
+  data: DataResult; isAdmin: boolean; children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState(initialLang);
   const [filters, setFilters] = useState(noFilters);
   const state = useSyncExternalStore(subscribe, getState, getServerState);
 
   const value = useMemo<AppContextValue>(
-    () => ({
-      lang,
-      setLang: (next) => {
-        document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
-        document.documentElement.lang = next;
-        document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-        setLangState(next);
-      },
-      t: dictionaries[lang],
-      f: createFormat(lang),
-      data,
-      state,
-      filters,
-      setFilters,
-    }),
-    [lang, data, state, filters],
+    () => ({ data, isAdmin, state, filters, setFilters }),
+    [data, isAdmin, state, filters],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
+/** The language and the loaded data. Screens without data, such as sign in, use useLang. */
 export function useApp() {
+  const lang = useLang();
   const value = useContext(AppContext);
   if (!value) throw new Error("useApp must be used inside AppProvider");
-  return value;
+  return { ...lang, ...value };
 }
 
 /** The loaded data with the current filters applied. Only for use inside a screen. */

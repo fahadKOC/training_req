@@ -5,8 +5,6 @@ export interface Contract {
   unit: string;
   start: string;
   expiry: string;
-  /** Typed in the app, never read from Excel. */
-  notes?: string;
   /** Payment in KWD, keyed by month. A month with no saved amount is left out. */
   payments: Record<string, number>;
 }
@@ -20,7 +18,7 @@ export interface Dataset {
 
 /** What came back from the database. */
 export type DataResult =
-  | { status: "ready" | "readOnly" | "empty" | "notConnected"; dataset: Dataset }
+  | { status: "ready" | "empty" | "notConnected"; dataset: Dataset }
   | { status: "failed"; dataset?: undefined };
 
 export interface Settings {
@@ -31,3 +29,32 @@ export interface Settings {
 
 export type Lang = "en" | "ar";
 export type Status = "upcoming" | "active" | "expiring" | "expired";
+
+export const roles = ["user", "admin"] as const;
+export type Role = (typeof roles)[number];
+/** Any other value, or none, is not a role. */
+export const toRole = (value: unknown): Role | null => roles.find((r) => r === value) ?? null;
+
+export interface Profile {
+  name: string;
+  email: string;
+  /** Only "admin" and "user" may enter the app. null means no access. */
+  role: Role | null;
+}
+
+/** A row on the users page. */
+export interface AppUser extends Profile {
+  id: string;
+}
+
+export type ProfileResult = { status: "ready"; profile: Profile } | { status: "failed" };
+
+export type AuthErrorCode =
+  | "missingLogin" | "wrongLogin" | "noRole" | "badName" | "badEmail" | "emailUsed"
+  | "weakPassword" | "tooMany" | "notConnected" | "failed";
+
+/** What a sign in or sign up form gets back. The password is never sent back. */
+export interface AuthFormState {
+  error?: AuthErrorCode;
+  values?: { name?: string; email?: string };
+}

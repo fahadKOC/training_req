@@ -17,3 +17,29 @@ export function SelectField({ label, value, options, onChange, className = "" }:
     </label>
   );
 }
+
+interface LabelledProps {
+  label: string;
+  hint?: string;
+  invalid?: boolean;
+}
+
+function Labelled({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-sm font-medium">{label}</span>
+      {children}
+      {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
+    </label>
+  );
+}
+
+const inputClass = `${controlClass} aria-invalid:border-red-700`;
+
+export function TextField({ label, hint, invalid, ...props }: LabelledProps & React.ComponentProps<"input">) {
+  return (
+    <Labelled label={label} hint={hint}>
+      <input type="text" {...props} aria-invalid={invalid || undefined} className={inputClass} />
+    </Labelled>
+  );
+}

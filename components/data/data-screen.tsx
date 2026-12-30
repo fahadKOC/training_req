@@ -6,11 +6,10 @@ import { Card } from "@/components/ui/card";
 import { ExportButton } from "@/components/ui/export-button";
 import { controlClass } from "@/components/ui/field";
 import { PageHeader } from "@/components/ui/page-header";
-import { ContractNote } from "./contract-note";
 import { DataTable } from "./data-table";
 
 export function DataScreen() {
-  const { t, data } = useApp();
+  const { t } = useApp();
   const { all, dataset } = useReport();
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
@@ -29,13 +28,6 @@ export function DataScreen() {
         </label>
         {rows.length ? <DataTable rows={rows} /> : <p role="status" className="py-12 text-center text-muted">{t.data.none}</p>}
       </Card>
-      {data.status === "ready" && rows.length > 0 && (
-        <Card title={t.notes.title} hint={t.notes.hint}>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {rows.map((c) => <ContractNote key={c.number} contract={c} />)}
-          </div>
-        </Card>
-      )}
     </>
   );
 }
