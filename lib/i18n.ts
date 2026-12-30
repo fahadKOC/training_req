@@ -113,6 +113,7 @@ const en = {
     errors: {
       missingLogin: "Type your email and password.",
       wrongLogin: "The email or password is not correct.",
+      blocked: "Your account has been blocked. Contact an admin.",
       noRole: "Your account is waiting for an admin to approve it.",
       badName: "Type a name of up to 100 characters.",
       badEmail: "Type a valid email address.",
@@ -131,6 +132,11 @@ const en = {
     confirmTitle: "Delete your account?", confirmText: "Your account and profile will be deleted for good. This cannot be undone.",
     confirm: "Yes, delete it", cancel: "Cancel", lastAdmin: "You are the only admin. Make someone else an admin first.",
     deleteFailed: "Your account could not be deleted. Please try again.",
+  },
+  block: {
+    block: "Block", unblock: "Unblock", badge: "Blocked", title: "Block this person?",
+    text: "They will not be able to open the app until you unblock them. Their account and role are kept.",
+    confirm: "Yes, block", cancel: "Cancel",
   },
   setPassword: {
     button: "New password", title: "Set a new password", label: "New password",
@@ -256,6 +262,7 @@ const ar: Dictionary = {
     errors: {
       missingLogin: "اكتب بريدك الإلكتروني وكلمة المرور.",
       wrongLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      blocked: "تم إيقاف حسابك. تواصل مع المدير.",
       noRole: "حسابك بانتظار موافقة المدير.",
       badName: "اكتب اسمًا لا يزيد على 100 حرف.",
       badEmail: "اكتب بريدًا إلكترونيًا صحيحًا.",
@@ -274,6 +281,11 @@ const ar: Dictionary = {
     confirmTitle: "هل تريد حذف حسابك؟", confirmText: "سيُحذف حسابك وملفك الشخصي نهائيًا. لا يمكن التراجع عن ذلك.",
     confirm: "نعم، احذفه", cancel: "إلغاء", lastAdmin: "أنت المدير الوحيد. اجعل شخصًا آخر مديرًا أولًا.",
     deleteFailed: "تعذّر حذف حسابك. يرجى المحاولة مرة أخرى.",
+  },
+  block: {
+    block: "إيقاف", unblock: "إعادة تفعيل", badge: "موقوف", title: "هل تريد إيقاف هذا المستخدم؟",
+    text: "لن يتمكن من فتح التطبيق حتى تعيد تفعيله. يبقى حسابه ودوره محفوظين.",
+    confirm: "نعم، أوقفه", cancel: "إلغاء",
   },
   setPassword: {
     button: "كلمة مرور جديدة", title: "تعيين كلمة مرور جديدة", label: "كلمة المرور الجديدة",

@@ -38,10 +38,10 @@ export const isAdmin = async () => (await getRole()) === "admin";
 export async function loadProfile(): Promise<ProfileResult> {
   const [client, user] = await Promise.all([getSessionClient(), getUser()]);
   if (!client || !user) return { status: "failed" };
-  const { data, error } = await client.from("profiles").select("name, role").eq("id", user.id).maybeSingle();
+  const { data, error } = await client.from("profiles").select("name, role, blocked").eq("id", user.id).maybeSingle();
   if (error) {
     console.error("Reading the profile failed:", error);
     return { status: "failed" };
   }
-  return { status: "ready", profile: { name: data?.name ?? "", email: user.email ?? "", role: toRole(data?.role) } };
+  return { status: "ready", profile: { name: data?.name ?? "", email: user.email ?? "", role: data?.blocked ? null : toRole(data?.role) } };
 }

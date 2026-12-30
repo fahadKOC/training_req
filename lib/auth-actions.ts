@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getSessionClient, getUser, isAdmin } from "./auth";
+import { getSessionClient, getRole, getUser, isAdmin } from "./auth";
 import { getDb } from "./db";
 import { toRole, type AuthErrorCode, type AuthFormState, type SetPasswordResult } from "./types";
 
@@ -36,12 +36,12 @@ export async function signIn(_: AuthFormState, form: FormData): Promise<AuthForm
   if (!client) return fail("notConnected");
   const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) return fail(errorCode(error.code));
-  // Only people whose role is admin or user may enter.
-  const profile = await client.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
-  if (profile.error || !toRole(profile.data?.role)) {
+  // Only people whose role is admin or user, and who are not blocked, may enter.
+  const profile = await client.from("profiles").select("role, blocked").eq("id", data.user.id).maybeSingle();
+  if (profile.error || profile.data?.blocked || !toRole(profile.data?.role)) {
     if (profile.error) console.error("Reading the role failed:", profile.error);
     await client.auth.signOut({ scope: "local" });
-    return fail(profile.error ? "failed" : "noRole");
+    return fail(profile.error ? "failed" : profile.data?.blocked ? "blocked" : "noRole");
   }
   revalidatePath("/", "layout");
   redirect("/");
@@ -107,13 +107,13 @@ export async function signOut(): Promise<never> {
 /** Deletes the signed-in user and their profile. Contracts stay. Returns why when nothing was deleted. */
 export async function deleteAccount(): Promise<"failed" | "lastAdmin"> {
   const user = await getUser();
-  if (!user) redirect("/sign-in");
+  if (!user || !(await getRole())) redirect("/sign-in");
   const db = getDb();
   if (!db) return "failed";
   // Without an admin, nobody could upload files or give roles.
   if (await isAdmin()) {
     const { count, error } = await db.from("profiles").select("id", { count: "exact", head: true })
-      .eq("role", "admin").neq("id", user.id);
+      .eq("role", "admin").eq("blocked", false).neq("id", user.id);
     if (error) return "failed";
     if (!count) return "lastAdmin";
   }
