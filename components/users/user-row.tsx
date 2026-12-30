@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { controlClass } from "@/components/ui/field";
 import { saveRole } from "@/lib/actions";
 import { roles, type AppUser, type Role } from "@/lib/types";
+import { SetPassword } from "./set-password";
 
 /** One user, with a list to choose their role and a button to save it. */
 export function UserRow({ user, isMe }: { user: AppUser; isMe: boolean }) {
@@ -37,6 +38,7 @@ export function UserRow({ user, isMe }: { user: AppUser; isMe: boolean }) {
             {roles.map((r) => <option key={r} value={r}>{t.roles[r]}</option>)}
           </select>
           <Button disabled={busy || !role || role === user.role} onClick={save}>{busy ? t.db.saving : u.save}</Button>
+          <SetPassword user={user} />
         </div>
       )}
     </li>
