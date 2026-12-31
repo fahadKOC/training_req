@@ -15,6 +15,7 @@ const en = {
   sampleData: "Sample data",
   asOf: (d: string) => `As of ${d}`,
   overviewIntro: "Details of contracts",
+  demo: { start: "Start the demo", stop: "Stop the demo", failed: "The sound could not be played. Please try again." },
   filters: { label: "Filters", from: "From", to: "To", contract: "Contract", all: "All contracts", reset: "Reset filters" },
   cards: {
     total: "Total payments", average: "Monthly average", inForce: "Contracts in force", next: "Next expiry",
@@ -172,6 +173,7 @@ const ar: Dictionary = {
   sampleData: "بيانات تجريبية",
   asOf: (d) => `كما في ${d}`,
   overviewIntro: "تفاصيل العقود",
+  demo: { start: "ابدأ العرض", stop: "إيقاف العرض", failed: "تعذّر تشغيل الصوت. يرجى المحاولة مرة أخرى." },
   filters: { label: "عوامل التصفية", from: "من", to: "إلى", contract: "العقد", all: "جميع العقود", reset: "إعادة ضبط التصفية" },
   cards: {
     total: "إجمالي المدفوعات", average: "المتوسط الشهري", inForce: "العقود السارية", next: "أقرب انتهاء",

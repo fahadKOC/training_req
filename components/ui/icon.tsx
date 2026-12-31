@@ -14,6 +14,7 @@ const paths = {
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2",
   stop: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 12h8",
   download: "M12 4v12m0 0 5-5m-5 5-5-5M4 20h16",
+  play: "M7 4.5v15l12-7.5z",
   print: "M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z",
 } as const;
 export type IconName = keyof typeof paths;
