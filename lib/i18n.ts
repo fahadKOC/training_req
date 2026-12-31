@@ -14,7 +14,7 @@ const en = {
   source: "Source",
   sampleData: "Sample data",
   asOf: (d: string) => `As of ${d}`,
-  overviewIntro: "Oracle license contracts: No. 1, No. 2 and No. 3",
+  overviewIntro: "Details of contracts",
   filters: { label: "Filters", from: "From", to: "To", contract: "Contract", all: "All contracts", reset: "Reset filters" },
   cards: {
     total: "Total payments", average: "Monthly average", inForce: "Contracts in force", next: "Next expiry",
@@ -171,7 +171,7 @@ const ar: Dictionary = {
   source: "المصدر",
   sampleData: "بيانات تجريبية",
   asOf: (d) => `كما في ${d}`,
-  overviewIntro: "عقود تراخيص أوراكل: رقم 1 ورقم 2 ورقم 3",
+  overviewIntro: "تفاصيل العقود",
   filters: { label: "عوامل التصفية", from: "من", to: "إلى", contract: "العقد", all: "جميع العقود", reset: "إعادة ضبط التصفية" },
   cards: {
     total: "إجمالي المدفوعات", average: "المتوسط الشهري", inForce: "العقود السارية", next: "أقرب انتهاء",
